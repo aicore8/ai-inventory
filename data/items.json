@@ -5327,5 +5327,22 @@
     "image": "lockpick.png",
     "aliases": [],
     "rarity": "rare"
+  },
+  "megaphone": {
+    "label": "Megaphone",
+    "description": "Use it to make your voice carry far.",
+    "weight": 800,
+    "size": {
+      "w": 2,
+      "h": 1
+    },
+    "stack": 1,
+    "type": "item",
+    "usable": true,
+    "consume": 0,
+    "close": true,
+    "image": "megaphone.png",
+    "aliases": [],
+    "rarity": "rare"
   }
 }
