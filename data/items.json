@@ -2132,6 +2132,25 @@
     "aliases": [],
     "rarity": "special"
   },
+  "handcuffs": {
+    "label": "Handcuffs",
+    "description": "Cuffs the person next to you; they can try to break free. Use again to take them off.",
+    "weight": 300,
+    "size": {
+      "w": 1,
+      "h": 1
+    },
+    "stack": 5,
+    "type": "item",
+    "usable": true,
+    "consume": 0,
+    "close": true,
+    "image": "",
+    "aliases": [
+      "zipties"
+    ],
+    "rarity": "special"
+  },
   "medikit": {
     "label": "Medikit",
     "description": "Revives an unconscious person (medics only) or heals you.",
