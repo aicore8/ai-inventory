@@ -46,6 +46,7 @@ onClientCallback(
     lock: true,
   },
   (source, shopId, name, count): ActionResult => {
+    if (!hands.free(source)) return fail("INV_ERR_HANDS");
     const inventory = inventories.playerOf(source);
     if (!inventory) return fail("INV_ERR_FAR");
     // A panel shop is checked by place and access; a script shop by being open for this player (its script checked).
@@ -125,6 +126,9 @@ onClientCallback(
         const at = coordsOf(source);
         if (!hands.free(source) || !nearPlace(bench, at.x, at.y, at.z))
           return notify(source, Locale("INV_ERR_FAR"), "error");
+        // Fired from the bench's job (or out of its gang) while it ran: no result.
+        if (!online.allows(source, bench.access))
+          return notify(source, Locale("INV_ERR_DENIED"), "error");
         if (!hasParts(own, recipe))
           return notify(source, Locale("INV_ERR_MISSING"), "error");
         for (const part of recipe.ingredients)

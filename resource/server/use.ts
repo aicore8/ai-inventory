@@ -103,6 +103,9 @@ async function playUse(
   });
   using.delete(source);
   if (!done) return;
+  // Cuffed or downed while the bar ran: nothing is used.
+  if (!hands.free(source))
+    return notify(source, Locale("INV_ERR_HANDS"), "error");
   const stack = inventories.playerOf(source)?.stacks.get(slot);
   if (!stack || stack.name !== def.name || stack.metadata.serial !== serial)
     return notify(source, Locale("INV_ERR_GONE"), "error");
@@ -131,7 +134,8 @@ onClientCallback(
 onClientCallback(
   EVENTS.reload,
   { args: oneArg((v) => readInt(v, 1, 1000)), lock: true },
-  (source, want) => weapons.reload(source, want),
+  (source, want) =>
+    hands.free(source) ? weapons.reload(source, want) : fail("INV_ERR_HANDS"),
 );
 
 onClientCallback(
@@ -143,7 +147,10 @@ onClientCallback(
     },
     lock: true,
   },
-  (source, slot, hash) => weapons.detach(source, slot, hash),
+  (source, slot, hash) =>
+    hands.free(source)
+      ? weapons.detach(source, slot, hash)
+      : fail("INV_ERR_HANDS"),
 );
 
 onClientEvent(
