@@ -31,6 +31,7 @@ Grid inventory: items have a size in cells and can be turned; player inventory, 
 - Client local event `ox_inventory:itemCount (name, total)` after each change of the player's own totals (`client/itemCounts.ts`; ox scripts and ai-core's client inventory layer listen), client export `GetPlayerItems()`.
 - Server local event `ai-inventory:usedItem (source, name, slot, metadata, status)` after every use (`status` = the item's hunger / thirst / stress values); `ai-inventory:itemsChanged` after a panel edit of the items (ai-core re-reads the definitions and sends clients what changed).
 - Table `ai_inventory_inventories` (id, items JSON `{ v: 1, s: [[slot, name, count, metadata, rotated]] }`).
+- Crafting (`server/shop.ts`): one recipe at a time per player; nothing is taken when it starts. When the recipe time is up the server checks the bench distance, `hands.free` and the ingredients again, then takes them and adds the result (on the ground when there is no room). Cuffed or downed players are refused every action (lib `hands`), and the screen closes when it happens.
 - Log channels `moves` (off by default), `drops`, `gives`, `purchases`, `crafting`.
 
 ## Pitfalls

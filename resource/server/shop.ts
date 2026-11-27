@@ -3,11 +3,13 @@ import {
   aiLog,
   coordsOf,
   hands,
+  notify,
   onClientCallback,
   online,
   optionalExport,
   resourceExport,
 } from "@aicore8/lib/server";
+import { Locale } from "common";
 import { nearPlace } from "common/places";
 import { EVENTS, type ActionResult } from "common/events";
 import { content } from "./content";
@@ -75,8 +77,20 @@ onClientCallback(
   },
 );
 
-/** One craft at a time per player: the timer adds the result when it ends. */
+/** One craft at a time per player: the timer takes the ingredients and adds the result when it ends. */
 const crafting = new Map<number, ReturnType<typeof setTimeout>>();
+
+type Recipe = NonNullable<
+  ReturnType<typeof content.benches.get>
+>["recipes"][number];
+const partName = (name: string) => content.items.get(name)?.name ?? name;
+const hasParts = (
+  inventory: NonNullable<ReturnType<typeof inventories.playerOf>>,
+  recipe: Recipe,
+) =>
+  recipe.ingredients.every(
+    (part) => inventory.count(partName(part.name)) >= part.count,
+  );
 
 onClientCallback(
   EVENTS.craft,
@@ -99,25 +113,22 @@ onClientCallback(
     if (crafting.has(source)) return fail("INV_ERR_BUSY");
     const result = content.items.get(recipe.result);
     if (!result) return fail("INV_ERR_GONE");
-    if (
-      recipe.ingredients.some(
-        (part) =>
-          inventory.count(content.items.get(part.name)?.name ?? part.name) <
-          part.count,
-      )
-    )
-      return fail("INV_ERR_MISSING");
-    for (const part of recipe.ingredients)
-      inventory.remove(
-        content.items.get(part.name)?.name ?? part.name,
-        part.count,
-      );
+    if (!hasParts(inventory, recipe)) return fail("INV_ERR_MISSING");
+    // Nothing is taken until the time is up: a logout or a cancel loses no ingredient (idea from kora_crafting,
+    // GPL-3.0). At the end the bench, the hands and the ingredients are checked again.
     crafting.set(
       source,
       setTimeout(() => {
         crafting.delete(source);
         const own = inventories.playerOf(source);
         if (!own) return;
+        const at = coordsOf(source);
+        if (!hands.free(source) || !nearPlace(bench, at.x, at.y, at.z))
+          return notify(source, Locale("INV_ERR_FAR"), "error");
+        if (!hasParts(own, recipe))
+          return notify(source, Locale("INV_ERR_MISSING"), "error");
+        for (const part of recipe.ingredients)
+          own.remove(partName(part.name), part.count);
         // No room any more: the result goes on the ground at the player's feet (no drop limits: it is owed).
         if (!own.add(result, recipe.count)) {
           const q = coordsOf(source);
