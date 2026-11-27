@@ -3940,6 +3940,23 @@
     },
     "rarity": "epic"
   },
+  "jerrycan": {
+    "label": "Fuel Can",
+    "description": "Fill it at a gas station, pour it into a vehicle elsewhere.",
+    "weight": 3000,
+    "size": {
+      "w": 2,
+      "h": 2
+    },
+    "stack": 1,
+    "type": "item",
+    "usable": true,
+    "consume": 0,
+    "close": true,
+    "image": "weapon_petrolcan.png",
+    "aliases": [],
+    "rarity": "common"
+  },
   "weapon_petrolcan": {
     "label": "Jerry Can",
     "description": "",
