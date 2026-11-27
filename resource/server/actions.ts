@@ -2,6 +2,7 @@ import { asArgs, fail, readInt } from "@aicore8/lib/shared";
 import {
   aiLog,
   coordsOf,
+  hands,
   isNear,
   onClientCallback,
   online,
@@ -22,6 +23,7 @@ onClientCallback(
   EVENTS.move,
   { args: ([raw]) => asArgs(toMoveInput(raw)), lock: true },
   (source, m): ActionResult => {
+    if (!hands.free(source)) return fail("INV_ERR_HANDS");
     const a = reachable(source, m.from);
     const b = reachable(source, m.to);
     if (!a || !b) return fail("INV_ERR_FAR");
@@ -53,6 +55,7 @@ onClientCallback(
     lock: true,
   },
   (source, from, slot, count): ActionResult => {
+    if (!hands.free(source)) return fail("INV_ERR_HANDS");
     const inventory = reachable(source, from);
     const stack = inventory?.stacks.get(slot);
     if (
@@ -103,6 +106,7 @@ onClientCallback(
     lock: true,
   },
   (source, slot, count, target): ActionResult => {
+    if (!hands.free(source)) return fail("INV_ERR_HANDS");
     const mine = inventories.playerOf(source);
     const theirs = inventories.playerOf(target);
     const stack = mine?.stacks.get(slot);

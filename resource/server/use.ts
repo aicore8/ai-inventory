@@ -1,5 +1,6 @@
 import { fail, oneArg, readInt } from "@aicore8/lib/shared";
 import {
+  hands,
   notify,
   onClientCallback,
   onClientEvent,
@@ -123,7 +124,8 @@ onClientCallback(
     },
     lock: true,
   },
-  (source, slot, hash) => useSlot(source, slot, hash),
+  (source, slot, hash) =>
+    hands.free(source) ? useSlot(source, slot, hash) : fail("INV_ERR_HANDS"),
 );
 
 onClientCallback(

@@ -103,6 +103,7 @@ onServerEvent(
   (shop) => screen.show(null, null, shop),
 );
 onServerEvent(EVENTS.forceClose, () => screen.otherClosed());
+onServerEvent(EVENTS.closeAll, () => screen.close());
 onServerEvent(
   EVENTS.ground,
   {

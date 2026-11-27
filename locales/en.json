@@ -12,6 +12,7 @@
   "INV_ERR_FAR": "You are too far away",
   "INV_ERR_FULL_STACK": "That stack is full",
   "INV_ERR_GONE": "That item is not there any more",
+  "INV_ERR_HANDS": "Your hands are not free",
   "INV_ERR_HAS_COMPONENT": "The weapon already has this attachment",
   "INV_ERR_HEAVY": "That is too heavy to carry",
   "INV_ERR_IN_VEHICLE": "You cannot drop items in a vehicle",

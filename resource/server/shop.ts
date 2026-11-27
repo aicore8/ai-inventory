@@ -2,6 +2,7 @@ import { fail, readInt } from "@aicore8/lib/shared";
 import {
   aiLog,
   coordsOf,
+  hands,
   onClientCallback,
   online,
   optionalExport,
@@ -87,6 +88,7 @@ onClientCallback(
     lock: true,
   },
   (source, benchId, index): ActionResult => {
+    if (!hands.free(source)) return fail("INV_ERR_HANDS");
     const bench = content.benches.get(benchId);
     const recipe = bench?.recipes[index];
     const inventory = inventories.playerOf(source);

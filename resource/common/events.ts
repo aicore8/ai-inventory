@@ -14,6 +14,8 @@ export const EVENTS = {
   ground: "ai-inventory:client:ground",
   /** Server -> client: () the second inventory went away (drop emptied, too far). */
   forceClose: "ai-inventory:client:forceClose",
+  /** Server -> owner: () the player was cuffed or downed: close the whole screen. */
+  closeAll: "ai-inventory:client:closeAll",
   /** Server -> players near drops: (reset, put: DropPoint[], remove: string[]) the ground bags around the player (lib `AreaStream`). */
   drops: "ai-inventory:client:drops",
   /** Server -> owner: (weapon: EquippedWeapon | null) equip or holster. */
