@@ -2365,9 +2365,9 @@
     },
     "stack": 1,
     "type": "item",
-    "usable": false,
+    "usable": true,
     "consume": 0,
-    "close": false,
+    "close": true,
     "image": "radio.png",
     "aliases": [],
     "rarity": "rare"
