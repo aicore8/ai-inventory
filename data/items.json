@@ -5310,5 +5310,22 @@
     "close": true,
     "image": "",
     "aliases": []
+  },
+  "advancedlockpick": {
+    "label": "Advanced Lockpick",
+    "description": "",
+    "weight": 160,
+    "size": {
+      "w": 1,
+      "h": 1
+    },
+    "stack": 10,
+    "type": "item",
+    "usable": false,
+    "consume": 0,
+    "close": false,
+    "image": "lockpick.png",
+    "aliases": [],
+    "rarity": "rare"
   }
 }
