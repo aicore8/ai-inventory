@@ -155,7 +155,20 @@ class Inventories {
     this.forget(id);
   }
 
-  async save(list: Inventory[]): Promise<void> {
+  /** The write in flight: saves run one after another, so an older snapshot never lands after a newer one. */
+  private writing: Promise<void> = Promise.resolve();
+
+  /**
+   * Writes the dirty ones of `list` once every earlier save has finished (each is read when its turn comes); resolves
+   * when written. A clean inventory resolves after the write in flight, which may hold its last change.
+   */
+  save(list: Inventory[]): Promise<void> {
+    const run = this.writing.then(() => this.write(list));
+    this.writing = run.catch(() => undefined);
+    return run;
+  }
+
+  private async write(list: Inventory[]): Promise<void> {
     const dirty = list.filter((inv) => inv.persistent && inv.dirty);
     for (const inv of dirty) inv.dirty = false;
     try {

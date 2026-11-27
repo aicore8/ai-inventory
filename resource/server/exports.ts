@@ -103,8 +103,7 @@ registerExport("SavePlayerInventory", (source: unknown, done: unknown) => {
   const reply = done as (saved: boolean) => void;
   const own = typeof source === "number" ? inventories.playerOf(source) : null;
   if (!own) return reply(false);
-  // A clean inventory is already on disk.
-  if (!own.dirty) return reply(true);
+  // Always through the save queue: a clean inventory may still be in a write in flight.
   inventories.save([own]).then(
     () => reply(true),
     (error: unknown) => {
