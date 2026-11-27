@@ -14,6 +14,8 @@ import { resolve } from "./api/resolve";
 import { registerStash } from "./api/stashes";
 import { definitionView, itemView } from "./api/views";
 import { content } from "./content";
+import { log } from "./log";
+import { inventories } from "./registry/registry";
 import { scriptShops } from "./scriptShops";
 import { registerUsable, type UseHandler } from "./use";
 
@@ -96,6 +98,21 @@ registerExport(
     );
   },
 );
+registerExport("SavePlayerInventory", (source: unknown, done: unknown) => {
+  if (typeof done !== "function") return;
+  const reply = done as (saved: boolean) => void;
+  const own = typeof source === "number" ? inventories.playerOf(source) : null;
+  if (!own) return reply(false);
+  // A clean inventory is already on disk.
+  if (!own.dirty) return reply(true);
+  inventories.save([own]).then(
+    () => reply(true),
+    (error: unknown) => {
+      log.error(`saving the inventory of ${String(source)} failed`, error);
+      reply(false);
+    },
+  );
+});
 registerExport("ClearInventory", (inv: unknown) => {
   const inventory = resolve(inv);
   inventory?.clear();
