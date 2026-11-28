@@ -110,6 +110,7 @@ class Inventories {
     inventory.viewers.add(source);
     this.players.set(source, inventory);
     this.holders.set(inventory.id, (this.holders.get(inventory.id) ?? 0) + 1);
+    inventory.addOwner(source);
     emitNet(EVENTS.player, source, inventory.view());
   }
 
@@ -119,6 +120,7 @@ class Inventories {
     if (!inventory) return;
     this.players.delete(source);
     inventory.viewers.delete(source);
+    inventory.removeOwner(source);
     const held = (this.holders.get(inventory.id) ?? 1) - 1;
     if (held > 0) this.holders.set(inventory.id, held);
     else this.holders.delete(inventory.id);

@@ -6,6 +6,11 @@ import { SlotDeltas } from "./deltas";
 import { SlotGrid } from "./slotGrid";
 import { ensureSerial, metaKey } from "./stacks";
 
+/** Local server event (ai-core's adapter turns it into `CORE.itemCountEvent`): (owner, changes), one per change. */
+const ITEM_COUNT_EVENT = "ai-inventory:itemCounts";
+/** item, count, previous */
+type CountChange = [string, number, number];
+
 /**
  * One inventory in server memory: stacks by anchor slot, the cell occupancy, the weight and who sees it. Every change
  * marks its slots; one delta per tick goes to the viewers (the push lives here, callers never send).
@@ -17,6 +22,10 @@ export class Inventory extends SlotGrid {
   pinned = false;
   lastUsed = Date.now();
   private readonly deltas: SlotDeltas = new SlotDeltas(this);
+  /** Sources whose own inventory this is (player inventories): told when an item total changes (`addOwner`). */
+  readonly owners = new Set<number>();
+  /** Item totals as last reported (player inventories). */
+  private counted = new Map<string, number>();
 
   constructor(
     readonly id: string,
@@ -31,6 +40,7 @@ export class Inventory extends SlotGrid {
   ) {
     super(columns, rows);
     for (const stack of stacks) this.stacks.set(stack.slot, stack);
+    if (kind === "player") this.counted = this.totals();
     this.rebuild();
   }
 
@@ -145,6 +155,47 @@ export class Inventory extends SlotGrid {
       maxWeight: this.maxWeight,
       stacks: [...this.stacks.values()],
     };
+  }
+
+  /** After a delta: tells the owners which item totals moved (a move or a split inside moves none). */
+  reportCounts(): void {
+    if (this.kind !== "player") return;
+    const next = this.totals();
+    const changes: CountChange[] = [];
+    for (const [item, count] of next) {
+      const previous = this.counted.get(item) ?? 0;
+      if (count !== previous) changes.push([item, count, previous]);
+    }
+    for (const [item, previous] of this.counted)
+      if (!next.has(item)) changes.push([item, 0, previous]);
+    this.counted = next;
+    if (changes.length === 0) return;
+    for (const owner of this.owners) emit(ITEM_COUNT_EVENT, owner, changes);
+  }
+
+  /** A source takes this as its own inventory (after the registry knows it): its totals arrive as changes from 0. */
+  addOwner(source: number): void {
+    this.owners.add(source);
+    const changes = [...this.counted].map(
+      ([item, count]): CountChange => [item, count, 0],
+    );
+    if (changes.length) emit(ITEM_COUNT_EVENT, source, changes);
+  }
+
+  /** The source leaves it (after the registry forgot it, so its item calls answer 0): its totals go to 0. */
+  removeOwner(source: number): void {
+    if (!this.owners.delete(source)) return;
+    const changes = [...this.counted].map(
+      ([item, count]): CountChange => [item, 0, count],
+    );
+    if (changes.length) emit(ITEM_COUNT_EVENT, source, changes);
+  }
+
+  private totals(): Map<string, number> {
+    const out = new Map<string, number>();
+    for (const s of this.stacks.values())
+      out.set(s.name, (out.get(s.name) ?? 0) + s.count);
+    return out;
   }
 
   protected touch(slot: number): void {

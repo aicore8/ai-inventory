@@ -7,6 +7,7 @@ interface DeltaSource {
   readonly stacks: ReadonlyMap<number, Stack>;
   readonly viewers: ReadonlySet<number>;
   readonly maxWeight: number;
+  reportCounts(): void;
 }
 
 /** Slots an inventory changed since its last delta: one delta per tick of them goes to its viewers only. */
@@ -37,5 +38,6 @@ export class SlotDeltas {
     const { id, maxWeight } = this.inventory;
     for (const viewer of this.inventory.viewers)
       emitNet(EVENTS.delta, viewer, id, put, remove, maxWeight);
+    this.inventory.reportCounts();
   }
 }
