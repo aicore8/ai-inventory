@@ -1,5 +1,31 @@
 # Changelog
 
+## [0.7.0](https://github.com/aicore8/ai-inventory/compare/v0.6.3...v0.7.0) (2026-11-28)
+
+
+### New Features
+
+* advanced lockpick item ([567872e](https://github.com/aicore8/ai-inventory/commit/567872e67b3a147cf4e037544cdd85064dd8116a))
+* **inventory:** report players' item total changes to ai-core ([25c1f26](https://github.com/aicore8/ai-inventory/commit/25c1f2630fe2679199b642bd7bb3e7f703e436bc))
+* **items:** handcuffs (ai-police soft cuffs), alias zipties ([c27a159](https://github.com/aicore8/ai-inventory/commit/c27a159947c338ce68306c59182bedb90df44e05))
+* **items:** jerrycan (ai-fuel fuel can) ([d9e5c95](https://github.com/aicore8/ai-inventory/commit/d9e5c956218736b91c035c2391373fb4e486649e))
+* megaphone item (picture from WHIP whip_voice) ([f216eca](https://github.com/aicore8/ai-inventory/commit/f216eca4a1995822fd402c021bfa5efc854ff90d))
+* SavePlayerInventory writes one player's inventory now ([ea1bbd5](https://github.com/aicore8/ai-inventory/commit/ea1bbd5210e8b78d67f35ea1fdb6b6644cfd19ba))
+* usable radio item ([b2b0560](https://github.com/aicore8/ai-inventory/commit/b2b0560ea337d735fac245b720967fd04c8c48cb))
+
+
+### Bug Fixes
+
+* a cuffed or downed player cannot open the inventory, move, drop, give, use or craft ([9f004a6](https://github.com/aicore8/ai-inventory/commit/9f004a62f91f608344197c37f8a56a687dd956ba))
+* **crafting:** take the ingredients when the recipe finishes, not when it starts ([9f6ff5d](https://github.com/aicore8/ai-inventory/commit/9f6ff5d9ff03d54820ea34d8ac4fd280f089693c))
+* hands check for buy, reload, detach and at the end of a use; bench access at the end of crafting ([d45b330](https://github.com/aicore8/ai-inventory/commit/d45b330eb821225a10bcfd67c0ec320d2aa3a748))
+* inventory saves run one after another, SavePlayerInventory waits for the write in flight ([3f1e367](https://github.com/aicore8/ai-inventory/commit/3f1e36731923248d47016397fcdc3a1b620b5324))
+
+
+### Documentation
+
+* put the hands check note on the crafting line ([b944357](https://github.com/aicore8/ai-inventory/commit/b9443578ee06d6f8984e9fdb2b788e50adfb9ed3))
+
 ## [0.6.3](https://github.com/aicore8/ai-inventory/compare/v0.6.2...v0.6.3) (2026-11-18)
 
 
