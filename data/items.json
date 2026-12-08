@@ -2204,7 +2204,7 @@
   },
   "phone": {
     "label": "Phone",
-    "description": "",
+    "description": "Smartphone. Use it to open the phone.",
     "weight": 190,
     "size": {
       "w": 1,
@@ -2212,9 +2212,9 @@
     },
     "stack": 1,
     "type": "item",
-    "usable": false,
+    "usable": true,
     "consume": 0,
-    "close": false,
+    "close": true,
     "image": "phone.png",
     "aliases": [],
     "rarity": "rare"
@@ -5344,5 +5344,53 @@
     "image": "megaphone.png",
     "aliases": [],
     "rarity": "rare"
+  },
+  "sim": {
+    "label": "SIM Card",
+    "description": "SIM card with its own phone number. Insert it from the phone settings.",
+    "weight": 10,
+    "size": {
+      "w": 1,
+      "h": 1
+    },
+    "stack": 1,
+    "type": "item",
+    "usable": false,
+    "consume": 0,
+    "close": true,
+    "image": "",
+    "aliases": []
+  },
+  "invoice": {
+    "label": "Invoice",
+    "description": "Printed invoice. Use it to read or pay it.",
+    "weight": 10,
+    "size": {
+      "w": 1,
+      "h": 1
+    },
+    "stack": 1,
+    "type": "item",
+    "usable": true,
+    "consume": 0,
+    "close": true,
+    "image": "",
+    "aliases": []
+  },
+  "pos_terminal": {
+    "label": "POS Terminal",
+    "description": "Card terminal to charge nearby customers.",
+    "weight": 500,
+    "size": {
+      "w": 1,
+      "h": 1
+    },
+    "stack": 10,
+    "type": "item",
+    "usable": true,
+    "consume": 0,
+    "close": true,
+    "image": "",
+    "aliases": []
   }
 }
