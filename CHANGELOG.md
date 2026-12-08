@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/aicore8/ai-inventory/compare/v0.7.0...v0.8.0) (2026-12-08)
+
+
+### New Features
+
+* **data:** tgiann-phone items (sim, invoice, pos_terminal), stores sell the phone item ([e1586f5](https://github.com/aicore8/ai-inventory/commit/e1586f5c72d06dedf538d4ad1a0e54160728fa97))
+
 ## [0.7.0](https://github.com/aicore8/ai-inventory/compare/v0.6.3...v0.7.0) (2026-11-28)
 
 
