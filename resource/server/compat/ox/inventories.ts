@@ -43,7 +43,7 @@ const toList = (
 export const inventoryExports: Record<string, (...args: unknown[]) => unknown> =
   {
     RegisterStash: (name, label, slots, maxWeight, owner, groups, coords) => {
-      // An object or a Lua vector3 (arrives as an array).
+      // An object or a Lua vector3.
       const c = readVec3(coords) ?? undefined;
       const fixedOwner =
         typeof owner === "string" || typeof owner === "number"
