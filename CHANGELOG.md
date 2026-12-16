@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.8.1](https://github.com/aicore8/ai-inventory/compare/v0.8.0...v0.8.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **stash:** RegisterStash reads Lua vector3 coords through lib readVec3, such stashes open at their place ([be9a79c](https://github.com/aicore8/ai-inventory/commit/be9a79cf10a7debfe812e6b687198d9edabf1b9e))
+
+
+### Performance
+
+* **ui:** ship the variable Inter and Unbounded fonts, 11 font files instead of 64 ([33ee936](https://github.com/aicore8/ai-inventory/commit/33ee936b3eae64983320885cf39f895c9c594e67))
+
 ## [0.8.0](https://github.com/aicore8/ai-inventory/compare/v0.7.0...v0.8.0) (2026-12-08)
 
 
