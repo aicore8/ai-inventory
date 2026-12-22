@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.2](https://github.com/aicore8/ai-inventory/compare/v0.8.1...v0.8.2) (2026-12-22)
+
+
+### Documentation
+
+* menus, prompts and progress come from ai-lib ([d0f5a2e](https://github.com/aicore8/ai-inventory/commit/d0f5a2e3b7d05952fc00dadc708ce630ab8b8c78))
+* **rules:** match the rules and notes to the current code ([3c70397](https://github.com/aicore8/ai-inventory/commit/3c703972a536d0f638fb60ffff5df1d3822c9287))
+
 ## [0.8.1](https://github.com/aicore8/ai-inventory/compare/v0.8.0...v0.8.1) (2026-12-16)
 
 
